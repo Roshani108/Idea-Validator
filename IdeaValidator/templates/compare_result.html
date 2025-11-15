@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Comparison</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-indigo-900 text-white p-8">
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-4xl font-black text-center mb-8">Side-by-Side Comparison</h1>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-8">
+      <div class="bg-gradient-to-br from-indigo-600 to-purple-600 p-6 rounded-2xl">
+        <h2 class="text-2xl font-bold mb-4">{{ r1.idea }}</h2>
+        <p><strong>Viability:</strong> <span class="text-3xl font-black text-emerald-300">{{ r1.viability }}/10</span></p>
+        <p><strong>Demand:</strong> {{ r1.demand }}/100</p>
+        <p><strong>Risk:</strong> <span class="{{ 'text-red-400' if r1.risk == 'High' else 'text-yellow-400' if r1.risk == 'Medium' else 'text-emerald-400' }}">{{ r1.risk }}</span></p>
+        <p><strong>TAM:</strong> {{ estimate_market_size(r1.idea) }}</p>
+        <img src="data:image/png;base64,{{ r1.chart }}" class="mt-4 rounded-xl w-full">
+        <a href="{{ url_for('share', share_id=r1.share_id) }}" class="block mt-4 text-center bg-white/20 py-2 rounded-xl">Share Report</a>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-600 to-teal-600 p-6 rounded-2xl">
+        <h2 class="text-2xl font-bold mb-4">{{ r2.idea }}</h2>
+        <p><strong>Viability:</strong> <span class="text-3xl font-black text-yellow-300">{{ r2.viability }}/10</span></p>
+        <p><strong>Demand:</strong> {{ r2.demand }}/100</p>
+        <p><strong>Risk:</strong> <span class="{{ 'text-red-400' if r2.risk == 'High' else 'text-yellow-400' if r2.risk == 'Medium' else 'text-emerald-400' }}">{{ r2.risk }}</span></p>
+        <p><strong>TAM:</strong> {{ estimate_market_size(r2.idea) }}</p>
+        <img src="data:image/png;base64,{{ r2.chart }}" class="mt-4 rounded-xl w-full">
+        <a href="{{ url_for('share', share_id=r2.share_id) }}" class="block mt-4 text-center bg-white/20 py-2 rounded-xl">Share Report</a>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <h3 class="text-2xl font-bold mb-4">
+        {% if r1.viability > r2.viability %}
+          <span class="text-emerald-400">{{ r1.idea[:40] }}... wins!</span>
+        {% elif r2.viability > r1.viability %}
+          <span class="text-emerald-400">{{ r2.idea[:40] }}... wins!</span>
+        {% else %}
+          <span class="text-yellow-400">Tie!</span>
+        {% endif %}
+      </h3>
+      <a href="/compare" class="text-indigo-300 hover:underline">Compare Again</a>
+    </div>
+  </div>
+</body>
+</html>

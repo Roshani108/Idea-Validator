@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <title>Compare Ideas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-indigo-900 text-white min-h-screen p-8">
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-5xl font-black text-center mb-8">Compare Ideas</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="bg-red-600 p-3 rounded mb-4 text-center">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    {% if reports|length == 0 %}
+      <p class="text-center text-xl">No saved ideas. <a href="/" class="text-indigo-300 underline">Validate one!</a></p>
+    {% else %}
+
+      <form method="POST" action="/compare_result" class="bg-white/10 p-8 rounded-2xl mb-8">
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <label class="block text-lg font-bold mb-2">Idea 1</label>
+            <select name="idea1" class="w-full p-4 bg-white/10 rounded-xl text-white" required>
+              {% for r in reports %}
+              <option value="{{ r.id }}">{{ r.idea[:60] }}{% if r.idea|length > 60 %}...{% endif %} ({{ r.viability }}/10)</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label class="block text-lg font-bold mb-2">Idea 2</label>
+            <select name="idea2" class="w-full p-4 bg-white/10 rounded-xl text-white" required>
+              {% for r in reports %}
+              <option value="{{ r.id }}">{{ r.idea[:60] }}{% if r.idea|length > 60 %}...{% endif %} ({{ r.viability }}/10)</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="mt-6 w-full py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xl rounded-xl">
+          Compare Side-by-Side
+        </button>
+      </form>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        {% for r in reports[:6] %}
+        <div class="bg-white/10 p-6 rounded-xl">
+          <h3 class="text-lg font-bold text-indigo-300">{{ r.idea[:50] }}{% if r.idea|length > 50 %}...{% endif %}</h3>
+          <p class="mt-2"><strong>Viability:</strong> <span class="text-2xl font-black text-emerald-400">{{ r.viability }}/10</span></p>
+          <p><strong>Demand:</strong> {{ r.demand }}/100</p>
+          <p><strong>Risk:</strong> <span class="{{ 'text-red-400' if r.risk == 'High' else 'text-yellow-400' if r.risk == 'Medium' else 'text-emerald-400' }}">{{ r.risk }}</span></p>
+          <a href="{{ url_for('share', share_id=r.share_id) }}" class="text-sm text-indigo-300 hover:underline">View Report</a>
+        </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="mt-8 text-center">
+      <a href="/" class="text-indigo-300 hover:underline">Back to Validator</a>
+    </div>
+  </div>
+</body>
+</html>

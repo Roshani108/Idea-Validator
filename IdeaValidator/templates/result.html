@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Report - {{ idea }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-indigo-900 text-white p-8">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl font-bold mb-4">Validation Report</h1>
+    <p class="mb-6">{{ now_str }}</p>
+    <div class="bg-white/10 p-6 rounded mb-6"><p class="text-xl font-bold text-indigo-300">{{ idea }}</p></div>
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+      <div class="bg-emerald-600/20 p-6 rounded"><p class="text-4xl font-black">{{ demand_score }}/100</p><p>Demand</p></div>
+      <div class="bg-purple-600/20 p-6 rounded"><p class="text-4xl font-black {% if risk_level == 'High' %}text-red-400{% elif risk_level == 'Medium' %}text-yellow-400{% else %}text-emerald-400{% endif %}">{{ risk_level }}</p><p>Risk</p></div>
+    </div>
+    <div class="bg-gradient-to-r from-emerald-500 to-teal-600 p-6 rounded text-center mb-6">
+      <p class="text-6xl font-black">{{ viability }}/10</p>
+      <p class="text-xl mt-2">Pivot: {{ ai_pivot }}</p>
+      <p class="text-lg">TAM: {{ market_size }}</p>
+    </div>
+    <img src="data:image/png;base64,{{ chart }}" class="w-full rounded mb-6">
+    {% if share_url %}
+    <div class="bg-indigo-600/20 p-4 rounded mb-6">
+      <input value="${{ share_url }}" readonly class="w-full bg-white/10 p-2 rounded text-sm">
+    </div>
+    {% endif %}
+    <div class="flex gap-4 justify-center">
+      <a href="/download_pdf" class="px-6 py-3 bg-red-600 rounded">PDF</a>
+      {% if report_id %}<a href="/download_pptx/{{ report_id }}" class="px-6 py-3 bg-blue-600 rounded">PPTX</a>{% endif %}
+      <a href="/" class="px-6 py-3 bg-white/20 rounded">New</a>
+    </div>
+  </div>
+</body>
+</html>

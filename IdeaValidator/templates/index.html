@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <title>IdeaValidator PRO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-indigo-900 text-white min-h-screen flex items-center justify-center p-6">
+  <div class="max-w-2xl w-full">
+    <h1 class="text-5xl font-black text-center mb-4">IdeaValidator <span class="text-indigo-400">PRO</span></h1>
+    <p class="text-center mb-8">Validate • Save • Compare • Export</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="p-3 rounded mb-4 text-center 
+                      {% if category == 'success' %}bg-emerald-600{% elif category == 'error' %}bg-red-600{% else %}bg-blue-600{% endif %}">
+            {{ msg|safe }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form method="POST" class="space-y-6">
+      <textarea name="idea" rows="4" placeholder="e.g., AI-powered smart bag with auto-adjust" 
+                class="w-full p-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+      <button type="submit" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xl rounded-xl shadow-lg hover:shadow-xl transition">
+        Validate & Save
+      </button>
+    </form>
+    <div class="mt-6 text-center text-sm">
+      {% if session.user_id %}
+        <span class="text-emerald-300">Logged in</span> • 
+        <a href="/compare" class="text-indigo-300 hover:underline">Compare</a> • 
+        <a href="/logout" class="text-red-300 hover:underline">Logout</a>
+      {% else %}
+        <a href="/login" class="text-indigo-300 hover:underline">Login</a> • 
+        <a href="/register" class="text-emerald-300 hover:underline">Register</a>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

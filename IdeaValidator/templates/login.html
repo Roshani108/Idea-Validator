@@ -1,0 +1,35 @@
+=<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-indigo-900 text-white min-h-screen flex items-center justify-center p-6">
+  <div class="bg-white/10 p-10 rounded-2xl max-w-md w-full">
+    <h1 class="text-3xl font-black mb-6 text-center">Login</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="p-3 rounded mb-4 text-center 
+                      {% if category == 'success' %}bg-emerald-600{% elif category == 'error' %}bg-red-600{% else %}bg-blue-600{% endif %}">
+            {{ msg }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <input type="email" name="email" placeholder="Email" required class="w-full p-3 bg-white/10 rounded mb-4">
+      <input type="password" name="password" placeholder="Password" required class="w-full p-3 bg-white/10 rounded mb-6">
+      <button type="submit" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl">
+        Login
+      </button>
+    </form>
+
+    <p class="mt-6 text-center text-sm">
+      No account? <a href="/register" class="text-emerald-300 hover:underline">Register here</a>
+    </p>
+  </div>
+</body>
+</html>
